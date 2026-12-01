@@ -1,643 +1,438 @@
-```html
 <!DOCTYPE html>
 <html lang="ro" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biscuiții BERLIN – Crocanți, aurii și plini de cremă de căpșuni</title>
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Fredoka & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Fredoka', 'sans-serif'],
-                    },
-                    colors: {
-                        berlin: {
-                            creamBg: '#FFFDF9',      /* Alb cremos luminos */
-                            pinkPastel: '#FFF0F3',   /* Roz pastel foarte deschis */
-                            strawberry: '#E11D48',   /* Roz-căpșună intens */
-                            berry: '#F43F5E',        /* Roz-căpșună vibrant */
-                            pinkCream: '#FDA4AF',    /* Roz cremos */
-                            biscuitLight: '#F5E6C8', /* Crem vanilat (aluat alb) */
-                            biscuitGold: '#E6C79C',  /* Auriu cald copt */
-                            biscuitCrust: '#C9A26B', /* Contur copt */
-                            espresso: '#3D2817',     /* Text principal maro-espresso închis */
-                        }
-                    },
-                    animation: {
-                        'float': 'float 4.5s ease-in-out infinite',
-                        'float-delayed': 'float 5s ease-in-out 1.5s infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-                            '50%': { transform: 'translateY(-10px) rotate(1.5deg)' },
-                        }
-                    }
-                }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biscuitii BERLIN - Crocanti la exterior, cremosi la interior</title>
+  <!-- Tailwind CSS pentru styling rapid, modern si responsive -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonturi Google: Fredoka pentru titluri jucause si Inter pentru lizibilitate maxima -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Fredoka', 'sans-serif'],
+          },
+          colors: {
+            berlin: {
+              espresso: '#3D2817',   /* Maro cald pentru contrast optim */
+              strawberry: '#E11D48', /* Rosu-capsuna vibrant */
+              berryDark: '#9F1239',  /* Accent inchis capsuna */
+              blush: '#FFF0F3',      /* Roz pastel delicat */
+              biscuit: '#F5E6C8',    /* Auriu deschis de biscuit alb copt */
+              biscuitDark: '#D9B982',/* Contur biscuit copt */
+              cream: '#FFFDF9',      /* Alb cremos cald */
+              gold: '#F59E0B',       /* Accent cald auriu */
             }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 6s ease-in-out 3s infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-12px) rotate(2deg)' },
+            }
+          }
         }
-    </script>
-
-    <style>
-        body {
-            background-color: #FFFDF9;
-            color: #3D2817;
-            overflow-x: hidden;
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .hero-bg {
-            background: radial-gradient(circle at 80% 30%, #FFE4E9 0%, #FFF0F3 45%, #FFFDF9 100%);
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    .biscuit-shadow {
+      filter: drop-shadow(0 22px 32px rgba(159, 18, 57, 0.18));
+    }
+    .hero-pattern {
+      background-color: #FFF0F3;
+      background-image: radial-gradient(rgba(225, 29, 72, 0.12) 1.5px, transparent 1.5px), radial-gradient(rgba(217, 185, 130, 0.16) 1.5px, #FFF0F3 1.5px);
+      background-size: 44px 44px;
+      background-position: 0 0, 22px 22px;
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-berlin-pinkCream selection:text-berlin-espresso">
+<body class="bg-berlin-cream text-berlin-espresso antialiased selection:bg-berlin-strawberry selection:text-white">
 
-    <!-- HEADER / NAVIGAȚIE -->
-    <header class="sticky top-0 z-40 bg-berlin-creamBg/90 backdrop-blur-md border-b border-berlin-biscuitLight">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <!-- Logo Brand cu mini-iconiță SVG -->
-            <a href="#" class="flex items-center gap-2.5 group">
-                <svg class="w-9 h-9 group-hover:scale-105 transition-transform drop-shadow-sm" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <!-- Biscuit spate -->
-                    <circle cx="22" cy="22" r="14" fill="#E6C79C" stroke="#C9A26B" stroke-width="1.5"/>
-                    <!-- Cremă roz -->
-                    <circle cx="20" cy="20" r="14" fill="#F43F5E"/>
-                    <!-- Biscuit față -->
-                    <circle cx="18" cy="18" r="14" fill="#F5E6C8" stroke="#C9A26B" stroke-width="1.5"/>
-                    <circle cx="18" cy="18" r="10.5" stroke="#C9A26B" stroke-width="1" stroke-dasharray="2 2"/>
-                    <text x="18" y="21" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="8.5" fill="#C9A26B">B</text>
-                </svg>
-                <span class="font-display text-2xl font-bold tracking-wider text-berlin-espresso">BERLIN</span>
-            </a>
+  <!-- Bara de navigatie -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Logo BERLIN -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-full bg-berlin-biscuit border-2 border-berlin-strawberry flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <span class="font-display font-bold text-berlin-strawberry text-base tracking-tight">B</span>
+        </div>
+        <span class="font-display font-bold text-2xl tracking-wider text-berlin-espresso">BERLIN</span>
+      </a>
 
-            <!-- Meniu Desktop -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-berlin-espresso/80">
-                <a href="#povestea" class="hover:text-berlin-strawberry transition-colors">Povestea</a>
-                <a href="#sortimente" class="hover:text-berlin-strawberry transition-colors">Sortimente</a>
-                <a href="#nutritie" class="hover:text-berlin-strawberry transition-colors">Ingrediente & Nutriție</a>
-            </nav>
+      <!-- Meniu Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+        <a href="#despre" class="hover:text-berlin-strawberry transition-colors">De ce BERLIN?</a>
+        <a href="#sortimente" class="hover:text-berlin-strawberry transition-colors">Sortimente</a>
+        <a href="#nutritie" class="hover:text-berlin-strawberry transition-colors">Ingrediente & Nutritie</a>
+      </nav>
 
-            <!-- Buton CTA Desktop + Toggle Mobil -->
-            <div class="flex items-center gap-3">
-                <a href="#sortimente" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-berlin-strawberry hover:bg-berlin-berry text-white text-sm font-semibold shadow-sm shadow-rose-500/25 transition-all transform hover:-translate-y-0.5">
-                    Descoperă gustul
-                </a>
-                <button id="mobile-menu-btn" aria-label="Deschide meniul" class="md:hidden p-2.5 rounded-xl bg-berlin-pinkPastel text-berlin-espresso hover:bg-rose-100 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                </button>
-            </div>
+      <!-- Buton actiune -->
+      <a href="#sortimente" class="inline-flex items-center gap-1.5 bg-berlin-strawberry hover:bg-berlin-berryDark text-white text-sm font-semibold px-4 py-2 rounded-full transition-colors shadow-sm">
+        <span>Descopera gama</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Sectiunea Hero -->
+  <section class="hero-pattern relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28 border-b border-rose-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      
+      <!-- Text Hero -->
+      <div class="text-center lg:text-left space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-rose-200 text-berlin-strawberry text-xs font-semibold uppercase tracking-wider shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-berlin-strawberry animate-pulse"></span>
+          Editie Fructata • Reteta cu Unt & Capsuni
+        </div>
+        
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-berlin-espresso leading-tight">
+          Biscuiti albi crocanti, crema fina de <span class="text-berlin-strawberry">capsuni</span>.
+        </h1>
+        
+        <p class="text-stone-600 text-lg sm:text-xl max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Descopera <strong>BERLIN</strong> – doi biscuiti aurii fragezi cu unt si vanilie, uniti printr-un strat generos si catifelat de crema cu capsuni adevarate.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#sortimente" class="w-full sm:w-auto px-8 py-4 rounded-full bg-berlin-strawberry hover:bg-berlin-berryDark text-white font-semibold text-base shadow-lg shadow-rose-900/20 transition-all hover:-translate-y-0.5 text-center">
+            Vezi sortimentele
+          </a>
+          <a href="#nutritie" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-rose-50 text-berlin-espresso font-semibold text-base border border-rose-200 transition-all text-center">
+            Valori nutritionale
+          </a>
         </div>
 
-        <!-- Meniu Dropdown Mobil -->
-        <div id="mobile-menu" class="hidden md:hidden bg-berlin-creamBg border-b border-berlin-biscuitLight px-4 pt-2 pb-5 space-y-2">
-            <a href="#povestea" class="mobile-link block px-4 py-2.5 rounded-xl text-berlin-espresso hover:bg-berlin-pinkPastel font-semibold">Povestea</a>
-            <a href="#sortimente" class="mobile-link block px-4 py-2.5 rounded-xl text-berlin-espresso hover:bg-berlin-pinkPastel font-semibold">Sortimente</a>
-            <a href="#nutritie" class="mobile-link block px-4 py-2.5 rounded-xl text-berlin-espresso hover:bg-berlin-pinkPastel font-semibold">Ingrediente & Nutriție</a>
-            <a href="#sortimente" class="mobile-link block text-center mt-2 px-4 py-3 rounded-xl bg-berlin-strawberry text-white font-semibold">Descoperă gustul</a>
+        <!-- Indicatori rapizi -->
+        <div class="pt-4 flex items-center justify-center lg:justify-start gap-6 text-sm text-stone-600">
+          <div class="flex items-center gap-1.5">
+            <svg class="w-5 h-5 text-berlin-strawberry" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            <span>Fara coloranti artificiali</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <svg class="w-5 h-5 text-berlin-strawberry" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            <span>Capsuni liofilizate</span>
+          </div>
         </div>
-    </header>
+      </div>
 
-    <!-- SECȚIUNEA HERO -->
-    <section class="hero-bg relative pt-10 pb-20 md:py-20 overflow-hidden border-b border-rose-100">
-        <!-- Accente decorative difuze -->
-        <div class="absolute -top-20 -left-20 w-72 h-72 bg-berlin-biscuitLight/60 rounded-full filter blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-berlin-pinkCream/30 rounded-full filter blur-3xl pointer-events-none"></div>
+      <!-- Ilustratie SVG Biscuiti Albi BERLIN cu Crema de Capsuni -->
+      <div class="relative flex items-center justify-center">
+        <!-- Cerc decorativ in fundal -->
+        <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-rose-200/70 via-amber-100/60 to-white absolute blur-xl"></div>
+        
+        <div class="relative z-10 animate-float biscuit-shadow w-full max-w-md">
+          <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-label="Ilustratie Biscuiti Albi Berlin cu Crema de Capsuni">
+            <defs>
+              <radialGradient id="biscuitTopGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFF9EB"/>
+                <stop offset="65%" stop-color="#F5E1B8"/>
+                <stop offset="100%" stop-color="#DFBE84"/>
+              </radialGradient>
+              <linearGradient id="strawberryCreamGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF8FA3"/>
+                <stop offset="50%" stop-color="#FB6F92"/>
+                <stop offset="100%" stop-color="#E11D48"/>
+              </linearGradient>
+              <linearGradient id="strawberryFruitGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF4D6D"/>
+                <stop offset="100%" stop-color="#C9184A"/>
+              </linearGradient>
+            </defs>
 
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-                
-                <!-- Coloana Stângă: Titlu & Subtitlu -->
-                <div class="lg:col-span-6 text-center lg:text-left space-y-6">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-rose-200 shadow-xs text-xs sm:text-sm font-semibold text-berlin-strawberry">
-                        <span>🍓 Ediție Nouă • Vanilie Aurie & Căpșuni Coapte</span>
-                    </div>
-                    
-                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-berlin-espresso leading-[1.12] tracking-tight">
-                        Biscuiții <span class="text-berlin-strawberry">BERLIN</span> — Crocanți, aurii și plini de cremă de căpșuni
-                    </h1>
-                    
-                    <p class="text-base sm:text-lg text-berlin-espresso/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        Descoperă armonia delicată dintre biscuiții albi fragezi, copți lent cu unt și vanilie naturală, și un strat bogat de cremă catifelată din căpșuni parfumate.
-                    </p>
+            <!-- Umbra pe suprafata -->
+            <ellipse cx="210" cy="302" rx="145" ry="18" fill="#9F1239" fill-opacity="0.12"/>
 
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#sortimente" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-berlin-strawberry hover:bg-berlin-berry text-white font-bold text-base shadow-lg shadow-rose-500/25 transition-all transform hover:-translate-y-0.5 text-center">
-                            Vezi sortimentele
-                        </a>
-                        <a href="#povestea" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-berlin-pinkPastel text-berlin-espresso font-semibold text-base border border-berlin-biscuitGold transition-all text-center">
-                            Secretul rețetei
-                        </a>
-                    </div>
-                </div>
+            <!-- Biscuitul din spate (vedere laterala / sandwich) -->
+            <g transform="translate(185, 115) rotate(12)">
+              <!-- Strat inferior biscuit alb -->
+              <rect x="0" y="54" width="172" height="24" rx="12" fill="#E3C38B" stroke="#C69F5E" stroke-width="1.5"/>
+              <!-- Strat generos de crema de capsuni -->
+              <rect x="6" y="34" width="160" height="24" rx="11" fill="url(#strawberryCreamGrad)"/>
+              <path d="M18 46 Q50 41 86 46 T154 46" stroke="#FFE5EC" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+              <!-- Strat superior biscuit alb -->
+              <rect x="0" y="14" width="172" height="24" rx="12" fill="#F6E3BC" stroke="#D2AE72" stroke-width="1.5"/>
+            </g>
 
-                <!-- Coloana Dreaptă: Ilustrație SVG detaliată (Doi biscuiți sandwich + unul secționat + căpșuni & firimituri) -->
-                <div class="lg:col-span-6 flex justify-center items-center">
-                    <div class="relative w-full max-w-[460px] aspect-square flex items-center justify-center">
-                        <svg viewBox="0 0 500 480" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biscuiți albi aurii BERLIN cu cremă roz de căpșuni și căpșuni proaspete">
-                            <defs>
-                                <!-- Gradient biscuit alb/auriu copt -->
-                                <radialGradient id="goldenBiscuit" cx="38%" cy="32%" r="68%">
-                                    <stop offset="0%" stop-color="#FFF7E6" />
-                                    <stop offset="55%" stop-color="#F5E6C8" />
-                                    <stop offset="88%" stop-color="#E6C79C" />
-                                    <stop offset="100%" stop-color="#C9A26B" />
-                                </radialGradient>
+            <!-- Capsuna proaspata decorativa stanga spate -->
+            <g transform="translate(44, 58) rotate(-18)">
+              <path d="M24 10 C8 10 2 24 8 42 C13 56 24 64 24 64 C24 64 35 56 40 42 C46 24 40 10 24 10 Z" fill="url(#strawberryFruitGrad)"/>
+              <!-- Seminte -->
+              <circle cx="17" cy="26" r="1.3" fill="#FFE5EC"/>
+              <circle cx="24" cy="22" r="1.3" fill="#FFE5EC"/>
+              <circle cx="31" cy="26" r="1.3" fill="#FFE5EC"/>
+              <circle cx="15" cy="37" r="1.3" fill="#FFE5EC"/>
+              <circle cx="24" cy="35" r="1.3" fill="#FFE5EC"/>
+              <circle cx="33" cy="37" r="1.3" fill="#FFE5EC"/>
+              <circle cx="20" cy="48" r="1.3" fill="#FFE5EC"/>
+              <circle cx="28" cy="48" r="1.3" fill="#FFE5EC"/>
+              <!-- Frunze verzi -->
+              <path d="M24 12 L12 4 L19 13 L24 3 L29 13 L36 4 Z" fill="#16A34A"/>
+            </g>
 
-                                <!-- Gradient spate biscuit mai rumenit -->
-                                <radialGradient id="bakedBack" cx="50%" cy="50%" r="60%">
-                                    <stop offset="0%" stop-color="#E6C79C" />
-                                    <stop offset="100%" stop-color="#B88E56" />
-                                </radialGradient>
+            <!-- Biscuitul principal din fata (vedere frontala cu embosare) -->
+            <g transform="translate(52, 74)">
+              <!-- Crema roz care se vede usor pe margine -->
+              <circle cx="114" cy="116" r="103" fill="#FB6F92"/>
+              <!-- Baza biscuit alb-auriu -->
+              <circle cx="110" cy="110" r="102" fill="url(#biscuitTopGrad)" stroke="#CFA868" stroke-width="3"/>
+              
+              <!-- Margine zimtata decorativa -->
+              <circle cx="110" cy="110" r="93" stroke="#C59B57" stroke-width="3" stroke-dasharray="5 5"/>
+              <circle cx="110" cy="110" r="82" stroke="#D2AE72" stroke-width="2"/>
 
-                                <!-- Gradient cremă roz de căpșuni -->
-                                <linearGradient id="strawberryCream" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#FF8FA3" />
-                                    <stop offset="50%" stop-color="#F43F5E" />
-                                    <stop offset="100%" stop-color="#E11D48" />
-                                </linearGradient>
+              <!-- Ornamente geometrice in relief pe biscuit -->
+              <g stroke="#B88B46" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
+                <path d="M110 38 V52"/>
+                <path d="M110 168 V182"/>
+                <path d="M38 110 H52"/>
+                <path d="M168 110 H182"/>
+                <circle cx="66" cy="66" r="4.5"/>
+                <circle cx="154" cy="66" r="4.5"/>
+                <circle cx="66" cy="154" r="4.5"/>
+                <circle cx="154" cy="154" r="4.5"/>
+              </g>
 
-                                <!-- Gradient căpșună proaspătă -->
-                                <radialGradient id="berryBody" cx="35%" cy="30%" r="70%">
-                                    <stop offset="0%" stop-color="#FF4D6D" />
-                                    <stop offset="65%" stop-color="#E11D48" />
-                                    <stop offset="100%" stop-color="#9F1239" />
-                                </radialGradient>
-                            </defs>
+              <!-- Cartus central cu numele BERLIN embosat -->
+              <rect x="46" y="85" width="128" height="50" rx="25" fill="#EFE0BD" stroke="#B88B46" stroke-width="2.5"/>
+              <text x="110" y="118" text-anchor="middle" fill="#8C6226" font-family="Fredoka, sans-serif" font-weight="700" font-size="26" letter-spacing="3">BERLIN</text>
+            </g>
 
-                            <!-- Umbră moale sub compoziție -->
-                            <ellipse cx="255" cy="425" rx="185" ry="26" fill="#E6C79C" opacity="0.35" />
+            <!-- Firimituri aurii si stropi roz -->
+            <circle cx="48" cy="276" r="4.5" fill="#E3C38B"/>
+            <circle cx="64" cy="288" r="3" fill="#FB6F92"/>
+            <circle cx="348" cy="264" r="5" fill="#E3C38B"/>
+            <circle cx="364" cy="252" r="3" fill="#E11D48"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                            <!-- ========================================== -->
-                            <!-- 1. BISCUITUL DIN SPATE (Ușor înclinat)     -->
-                            <!-- ========================================== -->
-                            <g transform="translate(155, 45) rotate(12)">
-                                <!-- Rondeaua spate -->
-                                <circle cx="118" cy="118" r="102" fill="url(#bakedBack)" />
-                                <!-- Strat cremă roz -->
-                                <circle cx="110" cy="112" r="100" fill="url(#strawberryCream)" />
-                                <!-- Rondeaua față -->
-                                <circle cx="102" cy="106" r="102" fill="url(#goldenBiscuit)" stroke="#C9A26B" stroke-width="2" />
-                                <!-- Zimți exteriori -->
-                                <circle cx="102" cy="106" r="96" fill="none" stroke="#C9A26B" stroke-width="5" stroke-dasharray="4 4" />
-                                <!-- Inele embosate -->
-                                <circle cx="102" cy="106" r="80" fill="none" stroke="#D4AF7A" stroke-width="2" />
-                                <circle cx="102" cy="106" r="74" fill="none" stroke="#C9A26B" stroke-width="1.2" />
-                                <!-- Cartuș BERLIN -->
-                                <rect x="48" y="86" width="108" height="40" rx="20" fill="#F2DFBE" stroke="#C9A26B" stroke-width="2" />
-                                <text x="102" y="113" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="21" letter-spacing="2" fill="#B58952">BERLIN</text>
-                            </g>
+  <!-- Sectiunea De ce BERLIN -->
+  <section id="despre" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-berlin-espresso mb-4">Secretul gustului BERLIN</h2>
+      <p class="text-stone-600">Fiecare biscuit este copt lent pana capata o nuanta aurie delicata si umplut cu o crema aerata de capsuni parfumate.</p>
+    </div>
 
-                            <!-- ========================================== -->
-                            <!-- 2. BISCUITUL PRINCIPAL (Prim-plan stânga)  -->
-                            <!-- ========================================== -->
-                            <g class="animate-float" transform="translate(32, 115)">
-                                <!-- Rondeaua din spate -->
-                                <circle cx="136" cy="136" r="116" fill="url(#bakedBack)" />
-                                <circle cx="136" cy="136" r="110" fill="none" stroke="#A67C46" stroke-width="5" stroke-dasharray="5 5" />
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Card 1 -->
+      <div class="bg-white p-8 rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-5 border border-amber-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-berlin-espresso mb-2">Biscuit alb fraged cu unt</h3>
+        <p class="text-stone-600 text-sm leading-relaxed">Textura crocanta, usor caramelizata pe margini, cu note naturale de unt proaspat si extract de vanilie Bourbon.</p>
+      </div>
 
-                                <!-- Stratul gros de cremă roz de căpșuni -->
-                                <circle cx="126" cy="127" r="114" fill="url(#strawberryCream)" />
-                                <!-- Reflexie cremoasă pe margine -->
-                                <path d="M 38 68 A 112 112 0 0 1 190 36" fill="none" stroke="#FFB3C1" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+      <!-- Card 2 -->
+      <div class="bg-white p-8 rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-berlin-strawberry flex items-center justify-center mb-5 border border-rose-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-berlin-espresso mb-2">Crema bogata de capsuni</h3>
+        <p class="text-stone-600 text-sm leading-relaxed">Umplutura fina preparata cu pudra din capsuni coapte la soare, care ofera un echilibru placut intre dulce si acrisor.</p>
+      </div>
 
-                                <!-- Rondeaua frontală embosată -->
-                                <circle cx="116" cy="118" r="116" fill="url(#goldenBiscuit)" stroke="#C9A26B" stroke-width="2.5" />
-                                
-                                <!-- Zimți exteriori fini -->
-                                <circle cx="116" cy="118" r="110" fill="none" stroke="#C9A26B" stroke-width="6" stroke-dasharray="4.5 4.5" />
-                                <circle cx="116" cy="118" r="107" fill="none" stroke="#FFF9EE" stroke-width="1.2" stroke-dasharray="4.5 4.5" />
+      <!-- Card 3 -->
+      <div class="bg-white p-8 rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center mb-5 border border-pink-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-berlin-espresso mb-2">Gustarea ideala oriunde</h3>
+        <p class="text-stone-600 text-sm leading-relaxed">Perfecti alaturi de un pahar cu lapte rece, iaurt sau ceai fructat, acasa, la scoala ori in pauza de la birou.</p>
+      </div>
+    </div>
+  </section>
 
-                                <!-- Cercuri concentrice embosate -->
-                                <circle cx="116" cy="118" r="91" fill="none" stroke="#C9A26B" stroke-width="2.5" />
-                                <circle cx="116" cy="118" r="84" fill="none" stroke="#E0BE8D" stroke-width="1.5" />
+  <!-- Sectiunea Sortimente -->
+  <section id="sortimente" class="py-16 sm:py-24 bg-rose-50/60 border-y border-rose-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-berlin-strawberry font-semibold text-sm uppercase tracking-wider">Colectia BERLIN Capsuni</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-berlin-espresso mt-1 mb-4">Alege varianta preferata</h2>
+        <p class="text-stone-600">Trei combinatii irezistibile create pentru iubitorii de biscuiti albi si arome fructate.</p>
+      </div>
 
-                                <!-- Ornamente florale/geometrice clasice pe bordură -->
-                                <g stroke="#C9A26B" stroke-width="2" fill="none" stroke-linecap="round">
-                                    <!-- Sus -->
-                                    <path d="M 96 46 Q 116 32 136 46" />
-                                    <circle cx="116" cy="48" r="3" fill="#C9A26B" />
-                                    <!-- Jos -->
-                                    <path d="M 96 190 Q 116 204 136 190" />
-                                    <circle cx="116" cy="188" r="3" fill="#C9A26B" />
-                                    <!-- Stânga -->
-                                    <path d="M 44 98 Q 30 118 44 138" />
-                                    <circle cx="46" cy="118" r="2.5" fill="#C9A26B" />
-                                    <!-- Dreapta -->
-                                    <path d="M 188 98 Q 202 118 188 138" />
-                                    <circle cx="186" cy="118" r="2.5" fill="#C9A26B" />
-                                </g>
-
-                                <!-- Cartuș central embosat -->
-                                <rect x="52" y="94" width="128" height="48" rx="24" fill="#F2DEC0" stroke="#C9A26B" stroke-width="2.5" />
-                                <!-- Text embosat cu efect de relief -->
-                                <text x="116" y="126" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="25" letter-spacing="2.5" fill="#FFFDF9" dy="-1">BERLIN</text>
-                                <text x="116" y="126" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="25" letter-spacing="2.5" fill="#B5884E">BERLIN</text>
-                            </g>
-
-                            <!-- ========================================== -->
-                            <!-- 3. BISCUIT SECȚIONAT / DESCHIS (Dreapta jos)-->
-                            <!-- ========================================== -->
-                            <g transform="translate(275, 275) rotate(-8)">
-                                <!-- Jumătate de biscuit inferior -->
-                                <path d="M 10 65 A 75 75 0 0 0 160 65 Z" fill="url(#bakedBack)" stroke="#B88E56" stroke-width="2" />
-                                <!-- Cremă roz bogată vizibilă în secțiune -->
-                                <path d="M 14 57 Q 45 48 85 55 Q 125 62 156 57 L 156 67 Q 85 73 14 67 Z" fill="url(#strawberryCream)" />
-                                <!-- Jumătate de biscuit superior embosat -->
-                                <path d="M 10 58 A 75 75 0 0 1 160 58 Z" fill="url(#goldenBiscuit)" stroke="#C9A26B" stroke-width="2" />
-                                <path d="M 24 54 A 61 61 0 0 1 146 54" fill="none" stroke="#C9A26B" stroke-width="2" stroke-dasharray="4 3" />
-                                <text x="85" y="45" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="#B5884E">BERLIN</text>
-                            </g>
-
-                            <!-- ========================================== -->
-                            <!-- 4. CĂPȘUNI STILIZATE & FIRIMITURI AURII    -->
-                            <!-- ========================================== -->
-                            <!-- Căpșună 1 (Stânga sus) -->
-                            <g class="animate-float-delayed" transform="translate(45, 42) rotate(-18)">
-                                <path d="M 32 14 C 12 14 6 34 16 54 C 23 68 32 76 32 76 C 32 76 41 68 48 54 C 58 34 52 14 32 14 Z" fill="url(#berryBody)" />
-                                <!-- Semințe -->
-                                <g fill="#FDE047" opacity="0.85">
-                                    <ellipse cx="23" cy="32" rx="1.5" ry="2.2" />
-                                    <ellipse cx="32" cy="28" rx="1.5" ry="2.2" />
-                                    <ellipse cx="41" cy="32" rx="1.5" ry="2.2" />
-                                    <ellipse cx="26" cy="45" rx="1.5" ry="2.2" />
-                                    <ellipse cx="37" cy="45" rx="1.5" ry="2.2" />
-                                    <ellipse cx="32" cy="58" rx="1.5" ry="2.2" />
-                                </g>
-                                <!-- Frunze verzi -->
-                                <path d="M 32 16 L 18 8 L 26 18 L 14 21 L 29 21 L 32 16 L 35 21 L 50 21 L 38 18 L 46 8 Z" fill="#16A34A" />
-                            </g>
-
-                            <!-- Căpșună 2 (Dreapta jos) -->
-                            <g transform="translate(398, 342) rotate(22)">
-                                <path d="M 28 12 C 10 12 5 30 14 48 C 20 60 28 67 28 67 C 28 67 36 60 42 48 C 51 30 46 12 28 12 Z" fill="url(#berryBody)" />
-                                <g fill="#FDE047" opacity="0.85">
-                                    <ellipse cx="20" cy="28" rx="1.3" ry="2" />
-                                    <ellipse cx="28" cy="25" rx="1.3" ry="2" />
-                                    <ellipse cx="36" cy="28" rx="1.3" ry="2" />
-                                    <ellipse cx="24" cy="40" rx="1.3" ry="2" />
-                                    <ellipse cx="33" cy="40" rx="1.3" ry="2" />
-                                    <ellipse cx="28" cy="51" rx="1.3" ry="2" />
-                                </g>
-                                <path d="M 28 14 L 16 7 L 23 16 L 12 18 L 25 18 L 28 14 L 31 18 L 44 18 L 33 16 L 40 7 Z" fill="#15803D" />
-                            </g>
-
-                            <!-- Firimituri aurii crocante -->
-                            <polygon points="245,382 253,378 256,386 247,389" fill="#E6C79C" />
-                            <polygon points="268,395 274,392 275,399" fill="#C9A26B" />
-                            <circle cx="232" cy="396" r="3.5" fill="#F5E6C8" stroke="#C9A26B" stroke-width="1" />
-                            <polygon points="415,245 422,241 424,249" fill="#E6C79C" />
-                            <circle cx="92" cy="378" r="4" fill="#E6C79C" />
-                            <polygon points="106,388 113,385 111,393" fill="#C9A26B" />
-                        </svg>
-                    </div>
-                </div>
-
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Sortiment 1: Clasic Capsuni -->
+        <div class="bg-white rounded-3xl p-6 border border-rose-100 shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="h-44 rounded-2xl bg-gradient-to-br from-amber-50 to-rose-100/70 flex items-center justify-center mb-6 relative overflow-hidden">
+              <span class="absolute top-3 right-3 bg-berlin-strawberry text-white text-xs font-bold px-2.5 py-1 rounded-full">Original</span>
+              <!-- Mini SVG Biscuit -->
+              <svg class="w-28 h-28" viewBox="0 0 120 120">
+                <circle cx="62" cy="63" r="46" fill="#FB6F92"/>
+                <circle cx="58" cy="58" r="46" fill="#F5E1B8" stroke="#CFA868" stroke-width="2"/>
+                <circle cx="58" cy="58" r="39" stroke="#D2AE72" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+                <text x="58" y="63" text-anchor="middle" fill="#8C6226" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">BERLIN</text>
+              </svg>
             </div>
-        </div>
-    </section>
-
-    <!-- SECȚIUNEA 4: DE CE BERLIN CU CĂPȘUNI? (3 Carduri cu beneficii) -->
-    <section id="povestea" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-            <span class="text-berlin-strawberry font-bold text-xs uppercase tracking-widest">Calitate & Savoare</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-berlin-espresso mt-2">De ce BERLIN cu Căpșuni?</h2>
-            <p class="text-berlin-espresso/75 mt-3 text-sm sm:text-base">Am creat o rețetă luminoasă și delicată, în care dulceața vaniliei întâlnește prospețimea căpșunilor coapte la soare.</p>
+            <h3 class="font-display text-xl font-bold text-berlin-espresso">BERLIN Clasic Capsuni</h3>
+            <p class="text-stone-600 text-sm mt-2 leading-relaxed">Reteta emblematica: doi biscuiti albi crocanti cu vanilie si un strat echilibrat de crema fina de capsuni.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-rose-50 flex items-center justify-between text-xs font-medium text-stone-500">
+            <span>Pachet 154g (14 biscuiti)</span>
+            <span class="text-berlin-strawberry font-semibold">492 kcal / 100g</span>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            <!-- Beneficiu 1 -->
-            <div class="reveal bg-white rounded-3xl p-7 shadow-sm border border-berlin-biscuitLight hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                <div class="w-14 h-14 rounded-2xl bg-berlin-biscuitLight/80 text-berlin-espresso flex items-center justify-center mb-5">
-                    <svg class="w-7 h-7 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                </div>
-                <h3 class="font-display text-xl font-bold text-berlin-espresso mb-2">Aluat alb fraged cu unt și vanilie naturală</h3>
-                <p class="text-berlin-espresso/75 text-sm leading-relaxed">
-                    Rondelele noastre aurii sunt coapte până devin crocante, păstrând o textură fină și o aromă caldă de unt proaspăt și păstaie de vanilie.
-                </p>
+        <!-- Sortiment 2: Double Berry Cream -->
+        <div class="bg-white rounded-3xl p-6 border-2 border-berlin-strawberry shadow-md flex flex-col justify-between hover:-translate-y-1 transition-transform relative">
+          <div>
+            <div class="h-44 rounded-2xl bg-gradient-to-br from-rose-100 via-pink-50 to-amber-50 flex items-center justify-center mb-6 relative overflow-hidden">
+              <span class="absolute top-3 right-3 bg-amber-400 text-berlin-espresso text-xs font-bold px-2.5 py-1 rounded-full">Crema Dubla</span>
+              <!-- Mini SVG Double Cream -->
+              <svg class="w-32 h-28" viewBox="0 0 140 120">
+                <rect x="20" y="74" width="100" height="15" rx="7.5" fill="#E3C38B" stroke="#C69F5E" stroke-width="1"/>
+                <rect x="23" y="45" width="94" height="31" rx="10" fill="#FB6F92"/>
+                <path d="M28 60 H112" stroke="#FFE5EC" stroke-width="2" stroke-dasharray="4 3"/>
+                <rect x="20" y="31" width="100" height="15" rx="7.5" fill="#F6E3BC" stroke="#D2AE72" stroke-width="1"/>
+              </svg>
             </div>
-
-            <!-- Beneficiu 2 -->
-            <div class="reveal bg-white rounded-3xl p-7 shadow-sm border border-berlin-biscuitLight hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="transition-delay: 100ms;">
-                <div class="w-14 h-14 rounded-2xl bg-berlin-pinkPastel text-berlin-strawberry flex items-center justify-center mb-5">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-                </div>
-                <h3 class="font-display text-xl font-bold text-berlin-espresso mb-2">Cremă catifelată cu piure real de căpșuni</h3>
-                <p class="text-berlin-espresso/75 text-sm leading-relaxed">
-                    Umplutura roz-pastel este preparată cu căpșuni atent selecționate și liofilizate, oferind un gust autentic, fructat și delicat.
-                </p>
-            </div>
-
-            <!-- Beneficiu 3 -->
-            <div class="reveal bg-white rounded-3xl p-7 shadow-sm border border-berlin-biscuitLight hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="transition-delay: 200ms;">
-                <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
-                </div>
-                <h3 class="font-display text-xl font-bold text-berlin-espresso mb-2">Echilibrul perfect între crocant și fructat</h3>
-                <p class="text-berlin-espresso/75 text-sm leading-relaxed">
-                    Fiecare mușcătură îmbină sunetul crocant al biscuitului auriu cu cremozitatea bogată de căpșuni, ideală lângă cafea, ceai sau un pahar cu lapte.
-                </p>
-            </div>
+            <h3 class="font-display text-xl font-bold text-berlin-espresso">BERLIN Double Berry</h3>
+            <p class="text-stone-600 text-sm mt-2 leading-relaxed">De doua ori mai multa crema catifelata de capsuni si bucatele crocante de fructe intre doi biscuiti aurii.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-rose-50 flex items-center justify-between text-xs font-medium text-stone-500">
+            <span>Pachet 157g (11 biscuiti)</span>
+            <span class="text-berlin-strawberry font-semibold">508 kcal / 100g</span>
+          </div>
         </div>
-    </section>
 
-    <!-- SECȚIUNEA 5: SORTIMENTE (3 Carduri cu ilustrații SVG dedicate) -->
-    <section id="sortimente" class="py-16 sm:py-24 bg-berlin-pinkPastel/70 border-y border-rose-100">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-                <span class="text-berlin-strawberry font-bold text-xs uppercase tracking-widest">Colecția BERLIN</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-berlin-espresso mt-2">Alege-ți sortimentul preferat</h2>
-                <p class="text-berlin-espresso/75 mt-3 text-sm sm:text-base">Trei interpretări delicioase ale biscuitului alb cu cremă de căpșuni, pentru fiecare moment al zilei.</p>
+        <!-- Sortiment 3: Capsuni & Ciocolata Alba -->
+        <div class="bg-white rounded-3xl p-6 border border-rose-100 shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="h-44 rounded-2xl bg-gradient-to-br from-amber-50 to-pink-100/60 flex items-center justify-center mb-6 relative overflow-hidden">
+              <span class="absolute top-3 right-3 bg-berlin-espresso text-white text-xs font-bold px-2.5 py-1 rounded-full">Ed. Speciala</span>
+              <!-- Mini SVG White Choco & Strawberry -->
+              <svg class="w-28 h-28" viewBox="0 0 120 120">
+                <circle cx="62" cy="63" r="46" fill="#FFCCD5"/>
+                <circle cx="58" cy="58" r="46" fill="#FFF9EB" stroke="#E2C792" stroke-width="2"/>
+                <circle cx="58" cy="58" r="39" stroke="#FB6F92" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+                <text x="58" y="63" text-anchor="middle" fill="#E11D48" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">BERLIN</text>
+              </svg>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                
-                <!-- Sortiment 1: BERLIN Clasic Căpșuni -->
-                <div class="reveal bg-white rounded-3xl overflow-hidden shadow-md border border-rose-100 flex flex-col group">
-                    <div class="bg-gradient-to-br from-[#FFF5F7] to-[#FFE4E8] p-8 flex justify-center items-center relative border-b border-rose-100">
-                        <span class="absolute top-4 right-4 bg-white text-berlin-strawberry text-xs font-bold px-3 py-1 rounded-full shadow-xs border border-rose-100">Rețeta Originală</span>
-                        <!-- Ilustrație SVG dedicată: Secțiune clasică biscuit alb + cremă roz -->
-                        <svg class="w-44 h-28 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <ellipse cx="100" cy="105" rx="70" ry="8" fill="#E6C79C" opacity="0.4"/>
-                            <!-- Biscuit sus -->
-                            <rect x="28" y="28" width="144" height="22" rx="11" fill="#F5E6C8" stroke="#C9A26B" stroke-width="2"/>
-                            <line x1="42" y1="35" x2="158" y2="35" stroke="#C9A26B" stroke-width="1.5" stroke-dasharray="4 4"/>
-                            <!-- Strat cremă clasic -->
-                            <rect x="32" y="50" width="136" height="16" rx="8" fill="#F43F5E"/>
-                            <line x1="44" y1="55" x2="156" y2="55" stroke="#FDA4AF" stroke-width="2" stroke-linecap="round"/>
-                            <!-- Biscuit jos -->
-                            <rect x="28" y="66" width="144" height="22" rx="11" fill="#E6C79C" stroke="#C9A26B" stroke-width="2"/>
-                            <line x1="42" y1="81" x2="158" y2="81" stroke="#C9A26B" stroke-width="1.5" stroke-dasharray="4 4"/>
-                        </svg>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-display text-xl font-bold text-berlin-espresso">BERLIN Clasic Căpșuni</h3>
-                            <p class="text-berlin-espresso/75 text-sm mt-2 leading-relaxed">
-                                Biscuiți albi crocanți cu strat clasic de cremă aromată de căpșuni. Echilibrul ideal între textura fragedă de vanilie și nota proaspătă de fructe.
-                            </p>
-                        </div>
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-berlin-espresso/60">
-                            <span>Pachet 154g</span>
-                            <span class="px-2.5 py-1 rounded-full bg-berlin-pinkPastel text-berlin-strawberry">14 biscuiți</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sortiment 2: BERLIN Double Berry Cream -->
-                <div class="reveal bg-white rounded-3xl overflow-hidden shadow-md border border-rose-100 flex flex-col group" style="transition-delay: 100ms;">
-                    <div class="bg-gradient-to-br from-[#FFE4E8] to-[#FECDD3] p-8 flex justify-center items-center relative border-b border-rose-200/60">
-                        <span class="absolute top-4 right-4 bg-berlin-strawberry text-white text-xs font-bold px-3 py-1 rounded-full shadow-xs">2x Cremă</span>
-                        <!-- Ilustrație SVG dedicată: Dublu strat generos de cremă -->
-                        <svg class="w-44 h-28 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <ellipse cx="100" cy="108" rx="72" ry="8" fill="#E11D48" opacity="0.2"/>
-                            <!-- Biscuit sus -->
-                            <rect x="28" y="20" width="144" height="21" rx="10.5" fill="#F5E6C8" stroke="#C9A26B" stroke-width="2"/>
-                            <line x1="42" y1="27" x2="158" y2="27" stroke="#C9A26B" stroke-width="1.5" stroke-dasharray="4 4"/>
-                            <!-- Dublu strat cremă roz -->
-                            <rect x="30" y="41" width="140" height="32" rx="12" fill="#E11D48"/>
-                            <rect x="33" y="44" width="134" height="12" rx="6" fill="#FB7185"/>
-                            <text x="100" y="61" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="9" letter-spacing="1.5" fill="#FFF0F3">DOUBLE BERRY</text>
-                            <!-- Biscuit jos -->
-                            <rect x="28" y="73" width="144" height="21" rx="10.5" fill="#E6C79C" stroke="#C9A26B" stroke-width="2"/>
-                            <line x1="42" y1="87" x2="158" y2="87" stroke="#C9A26B" stroke-width="1.5" stroke-dasharray="4 4"/>
-                        </svg>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-display text-xl font-bold text-berlin-espresso">BERLIN Double Berry Cream</h3>
-                            <p class="text-berlin-espresso/75 text-sm mt-2 leading-relaxed">
-                                Dublu strat generos de cremă fină de căpșuni între doi biscuiți aurii fragezi. Creat pentru iubitorii de umplutură bogată și intens fructată.
-                            </p>
-                        </div>
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-berlin-espresso/60">
-                            <span>Pachet 170g</span>
-                            <span class="px-2.5 py-1 rounded-full bg-berlin-pinkPastel text-berlin-strawberry">12 biscuiți</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sortiment 3: BERLIN Strawberry & White Choco -->
-                <div class="reveal bg-white rounded-3xl overflow-hidden shadow-md border border-rose-100 flex flex-col group" style="transition-delay: 200ms;">
-                    <div class="bg-gradient-to-br from-[#FFFBEB] to-[#FEF3C7] p-8 flex justify-center items-center relative border-b border-amber-200/60">
-                        <span class="absolute top-4 right-4 bg-berlin-espresso text-berlin-biscuitLight text-xs font-bold px-3 py-1 rounded-full shadow-xs">Ediție Specială</span>
-                        <!-- Ilustrație SVG dedicată: Cremă căpșuni + stropi de ciocolată albă -->
-                        <svg class="w-44 h-28 group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <ellipse cx="100" cy="105" rx="70" ry="8" fill="#C9A26B" opacity="0.3"/>
-                            <!-- Biscuit sus -->
-                            <rect x="28" y="28" width="144" height="22" rx="11" fill="#F5E6C8" stroke="#C9A26B" stroke-width="2"/>
-                            <!-- Glazură / stropi fini de ciocolată albă pe biscuitul de sus -->
-                            <path d="M 42 29 Q 52 38 62 29 Q 74 42 86 29 Q 98 37 110 29 Q 124 41 136 29 Q 148 36 158 29" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-                            <!-- Strat cremă căpșuni & ciocolată albă -->
-                            <rect x="32" y="50" width="136" height="17" rx="8.5" fill="#F43F5E"/>
-                            <path d="M 35 58 Q 68 53 100 58 T 165 58" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-                            <!-- Biscuit jos -->
-                            <rect x="28" y="67" width="144" height="22" rx="11" fill="#E6C79C" stroke="#C9A26B" stroke-width="2"/>
-                            <line x1="42" y1="82" x2="158" y2="82" stroke="#C9A26B" stroke-width="1.5" stroke-dasharray="4 4"/>
-                        </svg>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-display text-xl font-bold text-berlin-espresso">BERLIN Strawberry & White Choco</h3>
-                            <p class="text-berlin-espresso/75 text-sm mt-2 leading-relaxed">
-                                Biscuiți albi cu cremă de căpșuni și stropi fini de ciocolată albă catifelată, pentru un plus de dulceață cremoasă și rafinată.
-                            </p>
-                        </div>
-                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-berlin-espresso/60">
-                            <span>Pachet 160g</span>
-                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">14 biscuiți</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+            <h3 class="font-display text-xl font-bold text-berlin-espresso">BERLIN White Choco & Berry</h3>
+            <p class="text-stone-600 text-sm mt-2 leading-relaxed">Biscuiti albi fragezi cu umplutura bicolora de crema de capsuni si ciocolata alba fina.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-rose-50 flex items-center justify-between text-xs font-medium text-stone-500">
+            <span>Pachet 154g (14 biscuiti)</span>
+            <span class="text-berlin-strawberry font-semibold">501 kcal / 100g</span>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- SECȚIUNEA 6: INGREDIENTE & VALORI NUTRIȚIONALE -->
-    <section id="nutritie" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
-        <div class="reveal bg-white rounded-3xl shadow-lg border border-berlin-biscuitLight overflow-hidden">
-            <!-- Antet Card Nutriție -->
-            <div class="bg-gradient-to-r from-berlin-espresso to-[#543822] text-white px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <span class="text-berlin-pinkCream text-xs font-bold uppercase tracking-wider">Transparență & Calitate</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold mt-0.5">Ingrediente & Valori Nutriționale</h2>
-                </div>
-                <span class="inline-block bg-white/10 text-berlin-biscuitLight text-xs font-medium px-3.5 py-1.5 rounded-full self-start sm:self-center">
-                    BERLIN Clasic Căpșuni
-                </span>
-            </div>
-
-            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                <!-- Coloana Stângă: Ingrediente & Alergeni -->
-                <div class="lg:col-span-6 space-y-5">
-                    <div>
-                        <h3 class="font-bold text-berlin-espresso text-base mb-2.5 flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-berlin-strawberry"></span>
-                            Lista de ingrediente
-                        </h3>
-                        <p class="text-sm text-berlin-espresso/85 leading-relaxed bg-berlin-creamBg p-4 sm:p-5 rounded-2xl border border-berlin-biscuitLight">
-                            Făină albă de <strong class="text-berlin-espresso">grâu</strong>, zahăr, uleiuri vegetale (palmier sustenabil, rapiță), <strong class="text-berlin-espresso">unt</strong> (4,5%), <strong class="text-berlin-espresso">lapte</strong> praf degresat, amidon din <strong class="text-berlin-espresso">grâu</strong>, pudră de căpșuni liofilizate (2,5%), sirop de glucoză-fructoză, agenți de afânare (carbonați de amoniu, carbonați de sodiu), emulsifiant (lecitină din <strong class="text-berlin-espresso">soia</strong>), sare de mare, aromă naturală de vanilie și aromă naturală de căpșuni, concentrat de sfeclă roșie (pentru culoare naturală).
-                        </p>
-                    </div>
-
-                    <!-- Mențiune Alergeni -->
-                    <div class="bg-berlin-pinkPastel border border-rose-200 rounded-2xl p-4 sm:p-5">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-berlin-strawberry mb-1.5">Informații privind alergenii</h4>
-                        <p class="text-xs sm:text-sm text-berlin-espresso/90 leading-relaxed">
-                            Conține <strong>gluten (grâu)</strong>, <strong>lapte (unt, lapte praf)</strong> și <strong>soia</strong>. Poate conține urme de <strong>fructe cu coajă lemnoasă</strong> (alune, migdale) și <strong>ou</strong>. A se păstra la loc uscat, ferit de căldură și razele directe ale soarelui.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2.5 text-xs pt-1">
-                        <span class="px-3 py-1.5 rounded-full bg-rose-50 text-berlin-strawberry font-semibold border border-rose-200">Colorant natural din sfeclă roșie</span>
-                        <span class="px-3 py-1.5 rounded-full bg-amber-50 text-amber-900 font-semibold border border-amber-200">Fără conservanți artificiali</span>
-                    </div>
-                </div>
-
-                <!-- Coloana Dreaptă: Tabel Valori Nutriționale -->
-                <div class="lg:col-span-6">
-                    <h3 class="font-bold text-berlin-espresso text-base mb-2.5 flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-berlin-biscuitCrust"></span>
-                        Declarație nutrițională
-                    </h3>
-                    <div class="overflow-hidden rounded-2xl border border-berlin-biscuitLight">
-                        <table class="w-full text-sm text-left">
-                            <thead class="bg-berlin-biscuitLight/50 text-berlin-espresso font-bold border-b border-berlin-biscuitLight">
-                                <tr>
-                                    <th class="py-3 px-4">Valori medii</th>
-                                    <th class="py-3 px-4 text-right">Per 100g</th>
-                                    <th class="py-3 px-4 text-right">Per porție (2 biscuiți / 22g)</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-amber-100/80 text-berlin-espresso/85">
-                                <tr class="bg-berlin-pinkPastel/50 font-bold text-berlin-espresso">
-                                    <td class="py-3 px-4">Valoare energetică</td>
-                                    <td class="py-3 px-4 text-right">2045 kJ / 488 kcal</td>
-                                    <td class="py-3 px-4 text-right">450 kJ / 107 kcal</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-4">Grăsimi</td>
-                                    <td class="py-2.5 px-4 text-right">21,4 g</td>
-                                    <td class="py-2.5 px-4 text-right">4,7 g</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-4 pl-7 text-xs text-berlin-espresso/65">din care acizi grași saturați</td>
-                                    <td class="py-2.5 px-4 text-right text-xs">10,2 g</td>
-                                    <td class="py-2.5 px-4 text-right text-xs">2,2 g</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-4">Glucide</td>
-                                    <td class="py-2.5 px-4 text-right">67,8 g</td>
-                                    <td class="py-2.5 px-4 text-right">14,9 g</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-4 pl-7 text-xs text-berlin-espresso/65">din care zaharuri</td>
-                                    <td class="py-2.5 px-4 text-right text-xs">36,0 g</td>
-                                    <td class="py-2.5 px-4 text-right text-xs">7,9 g</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-4">Fibre</td>
-                                    <td class="py-2.5 px-4 text-right">1,9 g</td>
-                                    <td class="py-2.5 px-4 text-right">0,4 g</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-4">Proteine</td>
-                                    <td class="py-2.5 px-4 text-right">5,1 g</td>
-                                    <td class="py-2.5 px-4 text-right">1,1 g</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-4">Sare</td>
-                                    <td class="py-2.5 px-4 text-right">0,65 g</td>
-                                    <td class="py-2.5 px-4 text-right">0,14 g</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-            </div>
+  <!-- Sectiunea Ingrediente & Informatii Nutritionale -->
+  <section id="nutritie" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Ingrediente -->
+      <div class="lg:col-span-6 space-y-6">
+        <span class="text-berlin-strawberry font-semibold text-sm uppercase tracking-wider">Transparenta totala</span>
+        <h2 class="font-display text-3xl font-bold text-berlin-espresso">Ingrediente & Alergeni</h2>
+        <p class="text-stone-600 leading-relaxed text-sm sm:text-base">
+          <strong>Ingrediente (BERLIN Clasic Capsuni):</strong> Faina alba de <strong>grau</strong>, zahar, uleiuri vegetale (shea, palmier), <strong>unt</strong> (6%), pudra de capsuni liofilizate (3.5%), amidon de grau, sirop de glucoza-fructoza, <strong>zer</strong> praf (din <strong>lapte</strong>), agenti de afanare (carbonati de amoniu, carbonati de sodiu), sare de mare, emulsifiant (lecitine din <strong>soia</strong>), concentrat de sfecla rosie (pentru culoare naturala), aroma naturala de capsuni si vanilie.
+        </p>
+        
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 text-sm text-amber-950">
+          <strong>Informatii alergeni:</strong> Contine <strong>grau (gluten)</strong>, <strong>lapte</strong> si <strong>soia</strong>. Poate contine urme de fructe cu coaja lemnoasa (alune, migdale) si oua.
         </div>
-    </section>
+      </div>
 
-    <!-- SECȚIUNEA 7: FOOTER COMERCIAL -->
-    <footer class="bg-berlin-espresso text-berlin-biscuitLight/90 py-12 px-4 sm:px-6 mt-8">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <!-- Brand & Slogan -->
-            <div class="space-y-2">
-                <div class="flex items-center justify-center md:justify-start gap-2.5">
-                    <div class="w-8 h-8 rounded-full bg-berlin-biscuitLight border-2 border-berlin-pinkCream flex items-center justify-center">
-                        <span class="font-display font-bold text-xs text-berlin-espresso">B</span>
-                    </div>
-                    <span class="font-display text-xl font-bold text-white tracking-wider">BERLIN</span>
-                </div>
-                <p class="text-xs sm:text-sm text-berlin-biscuitLight/75">
-                    Biscuiți aurii cu vanilie și cremă fină de căpșuni. Dulcețe crocantă în fiecare zi.
-                </p>
-            </div>
-
-            <!-- Link-uri rapide -->
-            <nav class="flex flex-wrap justify-center gap-6 text-xs sm:text-sm font-medium text-berlin-biscuitLight/85">
-                <a href="#povestea" class="hover:text-berlin-pinkCream transition-colors">Povestea</a>
-                <a href="#sortimente" class="hover:text-berlin-pinkCream transition-colors">Sortimente</a>
-                <a href="#nutritie" class="hover:text-berlin-pinkCream transition-colors">Ingrediente & Nutriție</a>
-            </nav>
-
-            <!-- Copyright -->
-            <p class="text-xs text-berlin-biscuitLight/60">
-                © 2026 Biscuiții BERLIN. Toate drepturile rezervate.
-            </p>
+      <!-- Tabel Nutritional -->
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-rose-100 shadow-sm overflow-hidden">
+        <div class="bg-berlin-espresso text-white px-6 py-4 flex items-center justify-between">
+          <h3 class="font-display font-semibold text-lg">Declaratia Nutritionala</h3>
+          <span class="text-xs text-rose-200">Valori medii</span>
         </div>
-    </footer>
+        <div class="p-6">
+          <table class="w-full text-sm text-left">
+            <thead>
+              <tr class="border-b border-rose-100 text-stone-500">
+                <th class="pb-3 font-medium">Valoare nutritionala</th>
+                <th class="pb-3 font-medium text-right">Per 100g</th>
+                <th class="pb-3 font-medium text-right">Per portie (22g)*</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-rose-50 text-stone-700">
+              <tr>
+                <td class="py-3 font-medium">Valoare energetica</td>
+                <td class="py-3 text-right">2062 kJ / 492 kcal</td>
+                <td class="py-3 text-right">454 kJ / 108 kcal</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-medium">Grasimi</td>
+                <td class="py-3 text-right">21.5 g</td>
+                <td class="py-3 text-right">4.7 g</td>
+              </tr>
+              <tr>
+                <td class="py-3 pl-4 text-stone-500">din care acizi grasi saturati</td>
+                <td class="py-3 text-right text-stone-500">10.4 g</td>
+                <td class="py-3 text-right text-stone-500">2.3 g</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-medium">Glucide</td>
+                <td class="py-3 text-right">68.2 g</td>
+                <td class="py-3 text-right">15.0 g</td>
+              </tr>
+              <tr>
+                <td class="py-3 pl-4 text-stone-500">din care zaharuri</td>
+                <td class="py-3 text-right text-stone-500">37.8 g</td>
+                <td class="py-3 text-right text-stone-500">8.3 g</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-medium">Fibre</td>
+                <td class="py-3 text-right">2.1 g</td>
+                <td class="py-3 text-right">0.5 g</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-medium">Proteine</td>
+                <td class="py-3 text-right">5.2 g</td>
+                <td class="py-3 text-right">1.1 g</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-medium">Sare</td>
+                <td class="py-3 text-right">0.62 g</td>
+                <td class="py-3 text-right">0.14 g</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="text-xs text-stone-400 mt-4">*1 portie = 2 biscuiti (22g). Pachetul contine 7 portii.</p>
+        </div>
+      </div>
 
-    <!-- Script JavaScript pentru meniu mobil și animații subtile la scroll -->
-    <script>
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+    </div>
+  </section>
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+  <!-- Footer -->
+  <footer class="bg-berlin-espresso text-stone-300 py-10 border-t border-stone-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-full bg-berlin-biscuit border border-berlin-strawberry flex items-center justify-center">
+          <span class="font-display font-bold text-berlin-strawberry text-xs">B</span>
+        </div>
+        <span class="font-display font-bold text-white tracking-wider">BERLIN</span>
+        <span class="text-stone-400 ml-2">© 2026 Biscuitii BERLIN</span>
+      </div>
+      <div class="flex items-center gap-6 text-xs text-stone-400">
+        <a href="#despre" class="hover:text-white transition-colors">Calitate</a>
+        <a href="#sortimente" class="hover:text-white transition-colors">Produse</a>
+        <a href="#nutritie" class="hover:text-white transition-colors">Nutritie</a>
+      </div>
+    </div>
+  </footer>
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.12 });
-
-        revealElements.forEach(el => revealObserver.observe(el));
-    </script>
 </body>
 </html>
-```
